@@ -43,7 +43,7 @@ def get_operators_iibs_config_from_json(
     else:
         target_file_path = local_operators_latest_iib_path
 
-    with open(target_file_path) as fd:
+    with open(target_file_path, encoding="utf-8") as fd:
         return json.load(fd)
 
 

@@ -76,7 +76,7 @@ def assert_operators_user_input(operators, brew_token):
 
 def get_cluster_name_from_kubeconfig(kubeconfig, operator_name):
     LOGGER.info("Get cluster name from kubeconfig.")
-    with open(kubeconfig) as fd:
+    with open(kubeconfig, encoding="utf-8") as fd:
         kubeconfig = yaml.safe_load(fd)
 
     kubeconfig_clusters = kubeconfig["clusters"]

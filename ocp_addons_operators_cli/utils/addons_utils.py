@@ -106,7 +106,9 @@ def assert_addons_user_input(addons, brew_token):
 
 
 def write_kubeconfig_file(cluster):
-    with tempfile.NamedTemporaryFile(prefix=f"kubeconfig-{cluster.name}", delete=False, mode="w") as fd:
+    with tempfile.NamedTemporaryFile(
+        encoding="utf-8", prefix=f"kubeconfig-{cluster.name}", delete=False, mode="w"
+    ) as fd:
         fd.write(yaml.dump(cluster.kubeconfig))
         return fd.name
 
